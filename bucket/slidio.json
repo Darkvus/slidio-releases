@@ -1,0 +1,40 @@
+{
+    "version": "0.3.0",
+    "description": "Slidio para escritorio: presentaciones con gráficos interactivos",
+    "homepage": "https://slidio.darkvus.com",
+    "license": "Proprietary",
+    "notes": "Para actualizar: cierra Slidio y ejecuta «scoop update slidio».",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Darkvus/slidio-releases/releases/download/desktop-v0.3.0/Slidio-Setup-0.3.0-x64.exe#/dl.7z",
+            "hash": "sha512:03d09f5a2303e3e7096d5462bb4e3d16c049724a42808b34d739e5199ae74b9539b0d360347a3543d54146a6b0579fcb54967021cbf622b89f9eba89e3fa1396"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse -Force -ErrorAction SilentlyContinue"
+    ],
+    "post_install": "Set-Content \"$dir\\resources\\scoop.txt\" \"scoop\"",
+    "shortcuts": [
+        [
+            "Slidio.exe",
+            "Slidio"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/Darkvus/slidio-releases/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "desktop-v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Darkvus/slidio-releases/releases/download/desktop-v$version/Slidio-Setup-$version-x64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/Darkvus/slidio-releases/releases/download/desktop-v$version/latest.yml",
+            "regex": "sha512:\\s+$base64"
+        }
+    }
+}
