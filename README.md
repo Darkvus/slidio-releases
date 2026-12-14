@@ -15,6 +15,14 @@ Ve a **[Releases](../../releases/latest)** y elige el instalador de tu sistema, 
 | Linux (cualquier distribución) | `Slidio-<versión>-linux-x86_64.AppImage` |
 | Debian / Ubuntu | `Slidio-<versión>-linux-amd64.deb` |
 
+## Instalar con Scoop (Windows)
+
+```powershell
+scoop bucket add slidio https://github.com/Darkvus/slidio-releases
+scoop install slidio/slidio
+scoop update slidio    # para actualizar, con Slidio cerrado
+```
+
 ## Instalación sin firma de código
 Por ahora los instaladores **no están firmados**, así que el sistema mostrará un aviso la primera vez:
 - **Windows (SmartScreen):** *Más información* → *Ejecutar de todas formas*.
